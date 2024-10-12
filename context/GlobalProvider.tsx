@@ -1,6 +1,5 @@
 import {
   createContext,
-  ProviderProps,
   ReactNode,
   useContext,
   useEffect,
