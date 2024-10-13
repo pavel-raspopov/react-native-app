@@ -10,7 +10,9 @@ import { useLocalSearchParams } from "expo-router";
 
 export default function SearchScreen() {
   const { query } = useLocalSearchParams();
-  const { data: posts, refetch } = useAppwrite(() => searchPosts(query));
+  const { data: posts, refetch } = useAppwrite(() =>
+    searchPosts(query.toString()),
+  );
 
   useEffect(() => {
     refetch();

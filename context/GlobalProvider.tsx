@@ -9,7 +9,8 @@ import { getCurrentUser } from "@/lib/appwrite";
 import { Models } from "react-native-appwrite";
 
 export type UserType = Models.Document & {
-  username: string;
+  username?: string;
+  avatar?: string;
 };
 type GlobalContextType = {
   isLoggedIn: boolean;

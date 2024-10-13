@@ -8,15 +8,19 @@ import { useState } from "react";
 import { getAllPosts, getLatestPosts } from "@/lib/appwrite";
 import useAppwrite from "@/lib/useAppwrite";
 import VideoCard, { VideoType } from "@/components/VideoCard";
+import { useGlobalContext } from "@/context/GlobalProvider";
 
 export default function HomeScreen() {
-  const { data: posts, refetch } = useAppwrite(getAllPosts);
-  const { data: latestPosts } = useAppwrite(getLatestPosts);
+  const { data: posts, refetch: refetchAll } = useAppwrite(getAllPosts);
+  const { data: latestPosts, refetch: refetchLatest } =
+    useAppwrite(getLatestPosts);
   const [refreshing, setRefreshing] = useState(false);
+  const { user } = useGlobalContext();
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await refetch();
+    await refetchAll();
+    await refetchLatest();
     setRefreshing(false);
   };
 
@@ -36,10 +40,10 @@ export default function HomeScreen() {
             <View className="justify-between items-start flex-row mb-6">
               <View>
                 <Text className="font-pmedium text-sm text-gray-100">
-                  Welcome Back
+                  Welcome Back,
                 </Text>
                 <Text className="text-2xl font-psemibold text-white">
-                  pavel
+                  {user?.username}
                 </Text>
               </View>
 
