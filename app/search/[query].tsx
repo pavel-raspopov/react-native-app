@@ -7,6 +7,7 @@ import { searchPosts } from "@/lib/appwrite";
 import useAppwrite from "@/lib/useAppwrite";
 import VideoCard, { VideoType } from "@/components/VideoCard";
 import { useLocalSearchParams } from "expo-router";
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 export default function SearchScreen() {
   const { query } = useLocalSearchParams();
@@ -15,17 +16,18 @@ export default function SearchScreen() {
     refetch,
     isLoading: isSearchLoading,
   } = useAppwrite(() => searchPosts(query.toString()));
+  const colorScheme = useColorScheme();
 
   useEffect(() => {
     refetch();
   }, [query]);
   return (
-    <SafeAreaView className="bg-primary h-full">
+    <SafeAreaView className="bg-orange-100 dark:bg-primary h-full">
       {isSearchLoading ? (
         <ActivityIndicator
           className="w-full h-full flex-1 justify-center items-center"
           size="large"
-          color="#ff9c01"
+          color={colorScheme === "dark" ? "#FFA001" : "#161622"}
         />
       ) : (
         <FlatList
@@ -34,16 +36,16 @@ export default function SearchScreen() {
           renderItem={({ item }) => (
             <VideoCard
               video={item as VideoType}
-              className="text-3xl text-white"
+              className="text-3xl text-primary dark:text-white"
             />
           )}
           ListHeaderComponent={() => (
             <View className="my-6 px-4">
-              <Text className="font-pmedium text-sm text-gray-100">
+              <Text className="font-pmedium text-sm text-gray-600 dark:text-gray-100">
                 Search Results
               </Text>
 
-              <Text className="text-2xl font-psemibold text-white">
+              <Text className="text-2xl font-psemibold text-primary dark:text-white">
                 {query}
               </Text>
 

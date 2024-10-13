@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import { icons } from "../constants";
 import { router, usePathname } from "expo-router";
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 export type SearchInputProps = TextInputProps & {
   initialQuery?: string | string[];
@@ -17,14 +18,15 @@ export type SearchInputProps = TextInputProps & {
 export default function SearchInput({ initialQuery }: SearchInputProps) {
   const [query, setQuery] = useState(initialQuery || "");
   const pathname = usePathname();
+  const colorScheme = useColorScheme();
 
   return (
-    <View className="border-2 border-black-200 w-full h-16 px-4 bg-black-100 rounded-2xl focus:border-secondary items-center flex-row space-x-4">
+    <View className="border-2 border-gray-600 dark:border-black-200 w-full h-16 px-4 bg-amber-500 dark:bg-black-100 rounded-2xl focus:border-fuchsia-700 dark:focus:border-secondary items-center flex-row space-x-4">
       <TextInput
-        className="flex-1 text-white font-pregular text-base mt-0.5"
+        className="flex-1 text-primary dark:text-white font-pregular text-base mt-0.5"
         value={query.toString()}
         placeholder="Search for a video topic"
-        placeholderTextColor="#CDCDE0"
+        placeholderTextColor={colorScheme === "dark" ? "#CDCDE0" : "#161622"}
         onChangeText={(e) => setQuery(e)}
       />
       <TouchableOpacity

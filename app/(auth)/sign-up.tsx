@@ -39,7 +39,7 @@ export default function SignUpScreen() {
   };
 
   return (
-    <SafeAreaView className="bg-primary h-full">
+    <SafeAreaView className="bg-orange-600 dark:bg-primary h-full">
       <ScrollView>
         <View className="w-full justify-center min-h-[85vh] px-4 my-6">
           <Image
@@ -47,7 +47,7 @@ export default function SignUpScreen() {
             resizeMode="contain"
             className="w-[115px] h-[35px]"
           />
-          <Text className="text-2xl text-white text-semibold mt-10 font-psemibold">
+          <Text className="text-2xl text-gray-800 dark:text-white text-semibold mt-10 font-psemibold">
             Sign up to Aora
           </Text>
 
@@ -77,12 +77,12 @@ export default function SignUpScreen() {
             isLoading={isSubmitting}
           />
           <View className="justify-center pt-5 flex-row gap-2">
-            <Text className="text-lg text-gray-100 font-pregular">
+            <Text className="text-lg text-gray-600 dark:text-gray-100 font-pregular">
               Have an account already?
             </Text>
             <Link
               href="/sign-in"
-              className="text-lg font-psemibold text-secondary"
+              className="text-lg font-psemibold text-white dark:text-secondary"
             >
               Sign in
             </Link>

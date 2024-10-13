@@ -16,6 +16,8 @@ import { getAllPosts, getLatestPosts } from "@/lib/appwrite";
 import useAppwrite from "@/lib/useAppwrite";
 import VideoCard, { VideoType } from "@/components/VideoCard";
 import { useGlobalContext } from "@/context/GlobalProvider";
+import { StatusBar } from "expo-status-bar";
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 export default function HomeScreen() {
   const {
@@ -30,6 +32,7 @@ export default function HomeScreen() {
   } = useAppwrite(getLatestPosts);
   const [refreshing, setRefreshing] = useState(false);
   const { user } = useGlobalContext();
+  const colorScheme = useColorScheme();
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -39,12 +42,12 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView className="bg-primary h-full">
+    <SafeAreaView className="bg-orange-100 dark:bg-primary h-full">
       {isAllPostsLoading ? (
         <ActivityIndicator
           className="w-full h-full flex-1 justify-center items-center"
           size="large"
-          color="#ff9c01"
+          color={colorScheme === "dark" ? "#FFA001" : "#161622"}
         />
       ) : (
         <FlatList
@@ -53,17 +56,17 @@ export default function HomeScreen() {
           renderItem={({ item }) => (
             <VideoCard
               video={item as VideoType}
-              className="text-3xl text-white"
+              className="text-3xl text-primary dark:text-white"
             />
           )}
           ListHeaderComponent={() => (
             <View className="my-6 px-4 space-y-6">
               <View className="justify-between items-start flex-row mb-6">
                 <View>
-                  <Text className="font-pmedium text-sm text-gray-100">
+                  <Text className="font-pmedium text-sm text-gray-600 dark:text-gray-100">
                     Welcome Back,
                   </Text>
-                  <Text className="text-2xl font-psemibold text-white">
+                  <Text className="text-2xl font-psemibold text-black dark:text-white">
                     {user?.username}
                   </Text>
                 </View>
@@ -80,7 +83,7 @@ export default function HomeScreen() {
               <SearchInput />
 
               <View className="w-full flex-1 pt-5 pb-8">
-                <Text className="text-gray-100 text-lg font-pregular mb-3">
+                <Text className="text-gray-600 dark:text-gray-100 text-lg font-pregular mb-3">
                   Latest Videos
                 </Text>
 
@@ -88,7 +91,7 @@ export default function HomeScreen() {
                   <ActivityIndicator
                     className="w-full h-full flex-1 justify-center items-center"
                     size="large"
-                    color="#ff9c01"
+                    color={colorScheme === "dark" ? "#FFA001" : "#161622"}
                   />
                 ) : (
                   <Trending posts={(latestPosts as VideoType[]) ?? []} />
@@ -107,6 +110,10 @@ export default function HomeScreen() {
           }
         />
       )}
+      <StatusBar
+        backgroundColor={colorScheme === "dark" ? "#161622" : "#FFA001"}
+        style={colorScheme === "dark" ? "dark" : "light"}
+      />
     </SafeAreaView>
   );
 }

@@ -83,9 +83,11 @@ export default function CreateScreen() {
   };
 
   return (
-    <SafeAreaView className="bg-primary h-full">
+    <SafeAreaView className="bg-orange-100 dark:bg-primary h-full">
       <ScrollView className="px-4 my-6">
-        <Text className="text-2xl text-white font-psemibold">Upload Video</Text>
+        <Text className="text-2xl text-primary dark:text-white font-psemibold">
+          Upload Video
+        </Text>
 
         <FormField
           title="Video Title"
@@ -96,7 +98,7 @@ export default function CreateScreen() {
         />
 
         <View className="mt-7 space-y-2">
-          <Text className="text-base text-gray-100 font-pmedium">
+          <Text className="text-base text-gray-600 dark:text-gray-100 font-pmedium">
             Upload Video
           </Text>
 
@@ -108,12 +110,12 @@ export default function CreateScreen() {
                 resizeMode={ResizeMode.COVER}
               />
             ) : (
-              <View className="w-full h-40 px-4 bg-black-100 rounded-2xl justify-center items-center">
-                <View className="w-14 h-14 border border-dashed border-secondary-100 justify-center items-center">
+              <View className="w-full h-40 px-4 bg-amber-500 dark:bg-black-100 border-2 border-gray-600 dark:border-black-200 rounded-2xl justify-center items-center">
+                <View className="w-14 h-14 border border-dashed border-gray-600 dark:border-secondary-100 justify-center items-center">
                   <Image
                     source={icons.upload}
                     resizeMode="contain"
-                    className="w-1/2 h-1/2"
+                    className="w-1/2 h-1/2 bg-black-100 rounded-sm"
                   />
                 </View>
               </View>
@@ -122,7 +124,7 @@ export default function CreateScreen() {
         </View>
 
         <View className="mt-7 space-y-2">
-          <Text className="text-base text-gray-100 font-pmedium">
+          <Text className="text-base text-gray-600 dark:text-gray-100 font-pmedium">
             Thumbnail Image
           </Text>
 
@@ -134,14 +136,14 @@ export default function CreateScreen() {
                 className="w-full h-64 rounded-2xl"
               />
             ) : (
-              <View className="w-full h-16 px-4 bg-black-100 rounded-2xl justify-center items-center border-2 border-black-200 flex-row space-x-2">
+              <View className="w-full h-16 px-4 bg-amber-500 dark:bg-black-100 rounded-2xl justify-center items-center border-2 border-gray-600 dark:border-black-200 flex-row space-x-2">
                 <Image
                   source={icons.upload}
                   resizeMode="contain"
-                  className="w-5 h-5"
+                  className="w-5 h-5 bg-black-100 rounded-sm"
                 />
 
-                <Text className="text-sm text-gray-100 font-pmedium">
+                <Text className="text-sm text-gray-600 dark:text-gray-100 font-pmedium">
                   Choose a file
                 </Text>
               </View>

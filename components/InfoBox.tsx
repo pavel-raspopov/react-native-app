@@ -15,10 +15,12 @@ export default function InfoBox({
 }: InfoBoxProps) {
   return (
     <View className={containerStyles}>
-      <Text className={`text-white text-center font-psemibold ${titleStyles}`}>
+      <Text
+        className={`text-primary dark:text-white text-center font-psemibold ${titleStyles}`}
+      >
         {title}
       </Text>
-      <Text className="text-sm text-gray-100 text-center font-pregular">
+      <Text className="text-sm text-gray-600 dark:text-gray-100 text-center font-pregular">
         {subtitle}
       </Text>
     </View>

@@ -13,12 +13,12 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
-        tabBarActiveTintColor: "#FFA001",
-        tabBarInactiveTintColor: "#CDCDE0",
+        tabBarActiveTintColor: colorScheme === "dark" ? "#FFA001" : "#4b5563",
+        tabBarInactiveTintColor: colorScheme === "dark" ? "#CDCDE0" : "#fff",
         tabBarStyle: {
-          backgroundColor: "#161622",
+          backgroundColor: colorScheme === "dark" ? "#161622" : "#fab04d",
           borderTopWidth: 1,
-          borderTopColor: "#232533",
+          borderTopColor: colorScheme === "dark" ? "#232533" : "#FFA001",
           height: 84,
         },
       }}
